@@ -1,0 +1,22 @@
+# Development Dockerfile with hot reload support
+FROM node:20-alpine AS development
+
+# Install curl for health checks
+RUN apk add --no-cache curl
+
+WORKDIR /app
+
+# Copy package files
+COPY package*.json ./
+
+# Install all dependencies including devDependencies
+RUN npm ci
+
+# Copy source code - will be overridden by volume mount
+COPY . .
+
+# Expose port
+EXPOSE 3008
+
+# Run in development mode with hot reload (NestJS --watch flag)
+CMD ["npm", "run", "start:dev"]

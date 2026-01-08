@@ -1,0 +1,27 @@
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: test-github-service
+  title: Test-github-service
+  description: Test service for GitHub integration validation
+  annotations:
+    backstage.io/techdocs-ref: dir:.
+    github.com/project-slug: waaronmorris/the-farm-test-github-service
+  tags:
+    - nestjs
+    - typescript
+    - postgresql
+    - redis
+  links:
+    - url: http://localhost:3008
+      title: Local Development
+    - url: http://localhost:3008/api/docs
+      title: Swagger API Docs
+spec:
+  type: service
+  lifecycle: development
+  owner: group:backend-team
+  system: the-farm
+  dependsOn:
+    - resource:default/postgres
+    - resource:default/redis

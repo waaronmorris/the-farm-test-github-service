@@ -1,0 +1,14 @@
+site_name: Test-github-service
+site_description: Test service for GitHub integration validation
+
+nav:
+  - Home: index.md
+
+plugins:
+  - techdocs-core
+
+markdown_extensions:
+  - admonition
+  - pymdownx.superfences
+  - pymdownx.tabbed:
+      alternate_style: true
